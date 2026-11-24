@@ -1,0 +1,19 @@
+.hero-actions { margin-top: 25rpx; }
+.progress { font-size: 25rpx; color: #e8edd5; }
+.arrow { font-size: 36rpx; width: 62rpx; padding: 0; }
+.week-range { font-size: 25rpx; font-weight: 650; }
+.day-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6rpx; margin-top: 14rpx; }
+.day { width: 100%; padding: 11rpx 0; line-height: 1.3; font-size: 22rpx; white-space: nowrap; }
+.day text { display: block; }
+.day-num { opacity: .85; font-size: 20rpx; margin-top: 5rpx; }
+.daily { margin-top: 32rpx; }
+.daily .section-title { margin: 0; }
+.daily + .panel { margin-top: 12rpx; }
+.meal-icon { display: block; flex: 0 0 72rpx; width: 72rpx; height: 72rpx; border-radius: 18rpx; text-align: center; line-height: 72rpx; font-size: 31rpx; font-weight: 650; }
+.meal-breakfast { background: #f6e8c8; color: #6c4f21; }
+.meal-lunch { background: #e3eddb; color: #28533f; }
+.meal-dinner { background: #f3e3d8; color: #70483b; }
+.meal-name { font-size: 28rpx; font-weight: 700; overflow-wrap: anywhere; }
+.meal-detail { margin-top: 14rpx; border-top: 1rpx solid #ebe7db; padding-top: 12rpx; }
+.estimates { gap: 12rpx; }
+.price { background: #f8f0e1; padding: 4rpx 10rpx; border-radius: 8rpx; }

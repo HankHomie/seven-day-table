@@ -1,0 +1,20 @@
+{
+  "pages": ["pages/week/index", "pages/library/index", "pages/profile/index", "pages/editor/index"],
+  "window": {
+    "navigationBarTitleText": "一周有食",
+    "navigationBarBackgroundColor": "#f7f5ee",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f5ee"
+  },
+  "tabBar": {
+    "color": "#636e60", "selectedColor": "#225443",
+    "backgroundColor": "#fffdf7", "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/week/index", "text": "周菜单" },
+      { "pagePath": "pages/library/index", "text": "我的菜库" },
+      { "pagePath": "pages/profile/index", "text": "饮食偏好" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

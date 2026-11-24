@@ -1,0 +1,46 @@
+<view class="screen">
+  <view class="sheen">
+    <view class="eyebrow">{{form.demo ? '内置示例' : '我的菜谱'}}</view>
+    <view class="title editor-title">{{form.demo ? form.name : form.id ? '编辑餐品' : '收录新餐品'}}</view>
+    <view class="sub">{{form.demo ? '可复制到我的菜库，再填写实际价格。' : '记录一人份，排餐和比较价格时更方便。'}}</view>
+  </view>
+  <view wx:if="{{form.demo}}" class="panel">
+    <view class="section-title">餐品信息</view>
+    <view class="fine">{{view.mealLabels}} · {{form.ingredients}}</view>
+    <view class="row wrap foot"><text wx:for="{{view.tagLabels}}" wx:key="*this" class="tag">{{item}}</text></view>
+    <view class="price foot">{{view.homeLabel}} {{view.homeText}} · {{view.deliveryLabel}} {{view.deliveryText}}</view>
+    <button class="action foot" bindtap="copyDemo">复制到我的菜库</button>
+  </view>
+  <block wx:else>
+    <view class="panel">
+      <image wx:if="{{newPhoto || form.photo}}" class="photo" mode="aspectFill" src="{{newPhoto || form.photo}}" />
+      <view class="row wrap">
+        <button class="action secondary small" bindtap="choosePhoto" disabled="{{busy}}">{{newPhoto || form.photo ? '更换照片' : '＋ 拍照 / 从相册选'}}</button>
+        <button wx:if="{{newPhoto || form.photo}}" class="action danger small" disabled="{{busy}}" bindtap="clearPhoto">移除照片</button>
+      </view>
+      <view class="fine foot">可选。拍完照片后，请填写菜名和食材。</view>
+      <view class="field"><text class="label">菜名（必填）</text><input disabled="{{busy}}" maxlength="40" value="{{form.name}}" placeholder="如：番茄鸡蛋糙米饭" data-field="name" bindinput="field" /></view>
+      <view class="field">
+        <text class="label">适合的餐别（至少选一项）</text>
+        <view class="row wrap"><button wx:for="{{mealOptions}}" wx:key="id" data-key="meals" data-id="{{item.id}}" class="pill {{item.on ? 'on' : ''}}" disabled="{{busy}}" bindtap="pick">{{item.label}}</button></view>
+      </view>
+      <view class="field">
+        <text class="label">食物标签</text>
+        <view class="fine">选出菜里的食物类别，排餐时会参考它们。</view>
+        <view class="row wrap tags"><button wx:for="{{tagOptions}}" wx:key="id" data-key="tags" data-id="{{item.id}}" class="pill {{item.on ? 'on' : ''}}" disabled="{{busy}}" bindtap="pick">{{item.label}}</button></view>
+      </view>
+      <view class="field"><text class="label">食材清单</text><textarea disabled="{{busy}}" maxlength="400" value="{{form.ingredients}}" placeholder="如：番茄、鸡蛋、糙米、盐、菜籽油" data-field="ingredients" bindinput="field" /></view>
+      <view class="row between foot"><text>食材已核对</text><switch color="#28604a" checked="{{form.ingredientsConfirmed}}" disabled="{{busy}}" bindchange="toggle" /></view>
+      <view class="fine">开启忌口筛选时，只会抽选已核对食材的菜。请把酱料、调味料也列上。</view>
+      <view class="field"><text class="label">做法或备注</text><textarea disabled="{{busy}}" maxlength="600" value="{{form.notes}}" placeholder="比如烹饪步骤、菜谱来源或配菜" data-field="notes" bindinput="field" /></view>
+    </view>
+    <view class="panel">
+      <view class="section-title">单人份成本</view>
+      <view class="field"><text class="label">自做（元）</text><input disabled="{{busy}}" type="digit" maxlength="8" value="{{home}}" placeholder="录入这一份的食材及调料成本" data-field="home" bindinput="field" /></view>
+      <view class="field"><text class="label">外卖实付记录（元）</text><textarea disabled="{{busy}}" maxlength="500" value="{{orders}}" placeholder="如：28、32、30" data-field="orders" bindinput="field" /></view>
+      <view class="fine">每笔按单人份实付金额填写，建议包含分摊的包装和配送费。多笔用逗号或换行隔开，菜单自动显示平均值。</view>
+    </view>
+    <button class="action foot" disabled="{{busy}}" loading="{{busy}}" bindtap="save">保存餐品</button>
+    <button wx:if="{{form.id}}" class="action danger small foot" disabled="{{busy}}" bindtap="remove">删除餐品</button>
+  </block>
+</view>

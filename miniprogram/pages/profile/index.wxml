@@ -1,0 +1,37 @@
+<view class="screen">
+  <view class="sheen">
+    <view class="eyebrow">按自己的习惯吃</view>
+    <view class="title">饮食偏好</view>
+    <view class="sub">喜欢的食材更常出现，忌口的餐品不参与抽选。</view>
+  </view>
+  <view class="panel">
+    <view class="section-title">体型参考</view>
+    <view class="row between">
+      <text>我已成年</text>
+      <switch color="#28604a" checked="{{form.adult}}" data-field="adult" bindchange="toggle" />
+    </view>
+    <view class="row">
+      <view class="field grow"><text class="label">身高（cm）</text><input type="digit" maxlength="6" value="{{form.height}}" placeholder="如 170" data-field="height" bindinput="field" /></view>
+      <view class="field grow"><text class="label">体重（kg）</text><input type="digit" maxlength="6" value="{{form.weight}}" placeholder="如 65" data-field="weight" bindinput="field" /></view>
+    </view>
+    <view class="bmi">BMI <text>{{bmi || '—'}}</text></view>
+    <view class="fine">BMI 是身高和体重的参考指标。菜单不会仅凭 BMI 改变热量或份量。</view>
+    <view wx:if="{{bmi}}" class="row between foot">
+      <view class="grow"><view>优先搭配齐全</view><view class="fine">主动开启后，更常抽到包含主食、蛋白质食物和蔬菜的餐品；早餐也可用水果。</view></view>
+      <switch color="#28604a" checked="{{form.prioritizeComplete}}" data-field="prioritizeComplete" bindchange="toggle" />
+    </view>
+  </view>
+  <view class="panel">
+    <view class="section-title">餐饮习惯</view>
+    <view class="row wrap">
+      <button wx:for="{{styles}}" wx:key="id" class="pill {{item.id === form.style ? 'on' : ''}}" data-id="{{item.id}}" bindtap="style">{{item.label}}</button>
+    </view>
+    <view class="field"><text class="label">喜欢的食材或菜名</text><input value="{{form.likes}}" maxlength="180" placeholder="如：豆腐、蘑菇、番茄" data-field="likes" bindinput="field" /></view>
+    <view class="field"><text class="label">忌口食材或菜名</text><input value="{{form.avoid}}" maxlength="180" placeholder="如：花生、香菜，多个用逗号隔开" data-field="avoid" bindinput="field" /></view>
+    <view class="notice">设置忌口后，只会选用你标记为「食材已核对」的菜。筛选按文字匹配，不能识别所有别名或交叉接触；有食物过敏请另行核对。</view>
+    <view class="row between foot"><text>示例菜参与排餐</text><switch color="#28604a" checked="{{form.includeDemo}}" data-field="includeDemo" bindchange="toggle" /></view>
+  </view>
+  <button class="action foot" bindtap="save">保存偏好</button>
+  <view class="fine foot">菜谱、照片和身体信息只存于当前设备的小程序空间。</view>
+  <button class="action danger small foot" bindtap="erase">清除本机数据</button>
+</view>

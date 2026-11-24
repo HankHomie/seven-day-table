@@ -1,0 +1,31 @@
+<view class="screen">
+  <view class="sheen">
+    <view class="eyebrow">把喜欢的味道存下来</view>
+    <view class="title">我的菜库</view>
+    <view class="sub">{{mine}} 道个人餐品 · {{demos}} 道示例</view>
+    <view class="row foot">
+      <button class="action light grow" bindtap="photo">拍照 / 相册</button>
+      <button class="action secondary grow" bindtap="add">＋ 手动录入</button>
+    </view>
+  </view>
+  <view class="panel">
+    <input placeholder="搜索菜名或食材" value="{{query}}" bindinput="search" />
+    <view class="row wrap foot">
+      <button wx:for="{{filters}}" wx:key="id" class="pill {{item.id === filter ? 'on' : ''}}" data-id="{{item.id}}" bindtap="filter">{{item.label}}</button>
+    </view>
+  </view>
+  <view wx:if="{{!dishes.length}}" class="panel empty">
+    <view class="section-title">{{filter === 'mine' && !query ? '把第一道喜欢的菜加进来' : '没有找到匹配的餐品'}}</view>
+    <view class="sub">输入菜名和适用餐别即可保存；照片和价格可以随时补上。</view>
+  </view>
+  <view wx:for="{{dishes}}" wx:key="id" class="panel library-item row" data-id="{{item.id}}" bindtap="edit">
+    <image wx:if="{{item.photo}}" class="thumb" src="{{item.photo}}" mode="aspectFill" />
+    <view wx:else class="thumb stamp">{{item.demo ? '例' : '食'}}</view>
+    <view class="grow">
+      <view class="entry-name">{{item.name}} <text wx:if="{{item.demo}}" class="tag">示例</text></view>
+      <view class="fine">{{item.mealLabels}}</view>
+      <view class="price">{{item.homeLabel}} {{item.homeText}} · {{item.deliveryLabel}} {{item.deliveryText}}</view>
+    </view>
+    <text class="fine">›</text>
+  </view>
+</view>

@@ -1,0 +1,55 @@
+<view class="screen">
+  <view class="sheen">
+    <view class="eyebrow">七天 · 二十一餐</view>
+    <view class="title">一周有食</view>
+    <view class="sub">从爱吃的菜里，搭出一周的好味道。</view>
+    <view class="row between hero-actions">
+      <view class="progress">{{filled}} / 21 餐已安排</view>
+      <button class="action light" bindtap="makeWeek">{{hasPlan ? '↻ 重排本周' : '✧ 生成周菜单'}}</button>
+    </view>
+  </view>
+  <view class="panel">
+    <view class="row between">
+      <button class="pill arrow" aria-label="上一周" data-step="-1" bindtap="changeWeek">‹</button>
+      <view class="week-range">{{range}} <text wx:if="{{!offset}}" class="tag">本周</text></view>
+      <button class="pill arrow" aria-label="下一周" data-step="1" bindtap="changeWeek">›</button>
+    </view>
+    <view class="day-strip">
+      <button wx:for="{{dates}}" wx:key="key" class="pill day {{index === selected ? 'on' : ''}}" data-index="{{index}}" bindtap="selectDay">
+        <text>{{item.label}}</text><text class="day-num">{{item.short}}</text>
+      </button>
+    </view>
+  </view>
+  <view class="row between daily">
+    <view class="section-title">{{dayLabel}}的菜单</view>
+    <text class="fine">人民币 / 单人份</text>
+  </view>
+  <view wx:if="{{!hasPlan}}" class="panel empty">
+    <view class="section-title">这周还没有菜单</view>
+    <view class="sub">点上方「生成周菜单」，或先去菜库加几道你爱吃的菜。</view>
+    <button class="action secondary small foot" bindtap="library">打开菜库</button>
+  </view>
+  <block wx:else>
+    <view wx:for="{{cards}}" wx:key="id" class="panel meal">
+      <view class="row meal-row">
+        <image wx:if="{{item.dish.photo}}" class="meal-icon" mode="aspectFill" src="{{item.dish.photo}}" />
+        <view wx:else class="meal-icon meal-{{item.id}}">{{item.icon}}</view>
+        <view class="grow">
+          <view class="fine">{{item.label}}<text wx:if="{{item.dish.demo}}"> · 示例菜</text></view>
+          <view wx:if="{{item.dish}}" class="meal-name" data-id="{{item.dish.id}}" bindtap="openDish">{{item.dish.name}} ›</view>
+          <view wx:else class="meal-name">暂无合适餐品</view>
+        </view>
+        <button class="action secondary small" data-meal="{{item.id}}" bindtap="swap" aria-label="替换{{item.label}}">{{item.dish ? '↻ 换一道' : '补排'}}</button>
+      </view>
+      <view wx:if="{{item.dish}}" class="meal-detail">
+        <view class="row wrap estimates">
+          <text class="price">{{item.dish.homeLabel}} {{item.dish.homeText}}</text>
+          <text class="price">{{item.dish.deliveryLabel}} {{item.dish.deliveryText}}</text>
+        </view>
+        <view wx:if="{{item.hint}}" class="fine">{{item.hint}}</view>
+      </view>
+      <view wx:else class="fine foot">可在菜库添加餐品，或检查餐别及忌口设置。</view>
+    </view>
+    <view class="fine foot">搭配提示根据菜品标签生成。示例价格仅用于体验；外卖均价来自你记录的订单。</view>
+  </block>
+</view>

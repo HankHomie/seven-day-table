@@ -1,0 +1,2 @@
+.bmi { margin: 17rpx 0 7rpx; font-size: 26rpx; color: #526657; }
+.bmi text { font-size: 43rpx; color: #204f3c; margin-left: 10rpx; font-weight: 750; }
